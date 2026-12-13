@@ -1,8 +1,9 @@
 ---
-Status: Draft
-Version: v0.1
+Status: In review
+Version: v0.2
 Owner: Rumaisa (Client / Product Owner)
-Approver: (pending)
+Reviewed by: Hamna (second-person review, 2026-12-13)
+Approver: (pending, Rumaisa after changes)
 Date: 2026-12-13
 ---
 
@@ -46,6 +47,7 @@ A customer can submit an application, pay (mock payment), and later receive an a
 - Information and document validation by the Reviewer
 - Rule-based weighted scoring (for example Education 25%, Work experience 25%, Language 20%, Age 15%, Budget 15%), configurable by the Business Owner
 - Top 3 pathway recommendation per application
+- Country rules maintained from permitted research sources, with source and effective date shown in the report
 - Reviewer assessment, score, approval and report release (server-side release guard)
 - Role-specific dashboards
 - **Optional:** AI agent that reads customer data and drafts an assessment report for the Reviewer, with evidence references; the Reviewer can edit or reject it
@@ -69,7 +71,7 @@ A customer can submit an application, pay (mock payment), and later receive an a
 ## 9. Constraints
 
 - Deadline: 15 Dec 2026.
-- Team of 5 roles: Client/Product Owner, Project Manager, Business Analyst, Developer, QA.
+- 5 roles, 4 members: Client/Product Owner, Project Manager, Business Analyst, Developer, QA. Rumaisa is both Client and Project Manager, so her artifacts get a second-person review.
 - The AI agent is built only if the core modules are working by 13 Dec.
 - API keys are stored in `.env`, never in code; logs must not contain full document contents.
 
@@ -81,14 +83,15 @@ A customer can submit an application, pay (mock payment), and later receive an a
 
 ## 11. Open Questions
 
-1. How are Reviewers assigned to applications (manual, round-robin, or by queue pick-up)?
-2. How are Reviewer and Business Owner accounts created (seeded vs admin-created)?
-3. Which documents are mandatory per application (for example passport, degree, language certificate)?
-4. How many countries are in the initial dataset, and what are their per-factor requirements?
-5. Should a customer be able to edit an application after payment, and what happens to the approval then?
+1. How are Reviewers assigned to applications? **Answered:** there are no assignment rules; any authorized Reviewer takes paid applications from the queue, oldest first (SRS A-04, FR-010).
+2. How are Reviewer and Business Owner accounts created? **Answered:** seed data, no self-registration (SRS A-03).
+3. Which documents are mandatory per application? **Open.** FR-007 lists the document types (Passport, Degree, Experience letter, Language result, Other) but not which are mandatory. Client decision needed (for example Passport and Degree mandatory).
+4. How many countries are in the initial dataset, and what are their per-factor requirements? **Answered:** 6 countries; thresholds and sources are in SRS Appendix A.
+5. Should a customer be able to edit an application after payment, and what happens to the approval then? **Answered:** a new or replaced document after approval invalidates it and requires re-assessment (FR-017, BR-04).
 
 ## 12. Approval
 
 | Version | Status | Approved by | Date |
 |---------|--------|-------------|------|
-| v0.1 | Draft | (pending, second-person review by Hamna) | |
+| v0.1 | Superseded | n/a | 2026-12-13 |
+| v0.2 | In review | Reviewed by Hamna, 13 Dec 2026. Final approval by Rumaisa: pending | |
