@@ -1,0 +1,88 @@
+---
+Status: Draft
+Version: v0.2
+Owner: Rumaisa (coordinates; everyone contributes)
+Approver: (pending)
+Date: 2026-12-16
+---
+
+# Release Checklist: Relocation Assessment App
+
+Fill the **Evidence** column with a link (test result, PR, screenshot, file). An item with no evidence is not done. Fill this file **last**, after `test-results.md` has real results.
+
+## Final Decision
+
+**Decision:** Release / Release with conditions / Hold  *(choose one only after every section is filled)*
+**Decided by:** Rumaisa
+**Second-person review by:** Hamna (needed because Rumaisa also wrote tasks.md)
+**Date:**
+**Code version (commit hash):**
+**Environment:** Local (Windows, Node 22.13+), SQLite
+
+> **Hard gate:** if any test shows a customer can release a report, an outdated approval can be released, or a customer can view another customer's data (TC-022, TC-023, TC-038), the decision is **Hold**, even if every other test passes.
+
+## 1. Scope and Acceptance (owner: Hamna, with Rumaisa)
+
+| Check | Pass? | Evidence |
+|-------|-------|----------|
+| Approved requirements: specs.md / docs/SRS.pdf v1.0, approved by Rumaisa on 13 Dec 2026 | | specs.md header |
+| Every FR in specs.md has acceptance criteria in Given/When/Then | | SRS Part C |
+| Every Must FR (FR-001..FR-015, FR-017, FR-018, FR-020) has a passing test | | docs/traceability.md Result column |
+| Should / Could: FR-019 Cancel built; FR-016 AI draft not built (accepted, Q-02) | | tasks.md |
+| Demo of normal flow (signup, application, mock payment, review, approve, release, customer sees top 3) | | test-results.md UI-01..UI-06 |
+| Demo of failure case: document replaced after approval, stale approval cannot be released | | test-results.md UI-07, UI-08 |
+| Out-of-scope items (filing, real payment) confirmed not built | | |
+
+## 2. Quality and Security (owner: Fatima, with Yumna)
+
+| Check | Pass? | Evidence |
+|-------|-------|----------|
+| Login/signup tests pass (valid and invalid cases) | | TC-001..TC-006 |
+| Role checks enforced on the server (not only hidden buttons) | | TC-007, TC-027, TC-037 |
+| Customer cannot view another customer's data | | TC-038 |
+| Customer cannot release a report | | TC-023 |
+| Stale approval blocked after a new document | | TC-022, TC-031 |
+| Re-approval then release works | | TC-024 |
+| Payment confirmed before assessment starts (BR-01) | | TC-014, TC-015 |
+| CI green on main (tests + client build) | | GitHub Actions |
+| All PRs reviewed by Fatima before merge | | PR list |
+| Open bugs logged as GitHub Issues; known limitations listed | | Issues, test-results.md section 6 |
+
+## 3. AI Evaluation (owner: Fatima)
+
+Not built, out of scope for this release (FR-016 is "Could"; SRS Q-02). EV-01..EV-10 not run.
+
+## 4. Operations (owner: Yumna, with Rumaisa)
+
+| Check | Pass? | Evidence |
+|-------|-------|----------|
+| Who monitors the app after release is named | | |
+| Rollback plan: revert to the previous commit/tag; copy of the database file `server/data/app.db` | | |
+| Logs do not contain document contents or personal data | | server/src/app.js error handler |
+
+## 5. Data and Configuration (owner: Yumna)
+
+| Check | Pass? | Evidence |
+|-------|-------|----------|
+| No secrets in code; keys only in .env | | |
+| .env.example lists key names only, no values | | server/.env.example |
+| .env, data/ and uploads/ are in .gitignore | | .gitignore |
+| Password hashing uses bcrypt | | server/src/routes/auth.js |
+| File upload limits: PDF/JPG/PNG, 5 MB | | TC-012, TC-013 |
+| Seed data for Business Owner and Reviewer accounts documented | | README.md |
+
+## 6. Acceptance Decision (owner: Rumaisa)
+
+**Decision rationale:**
+
+**Remaining limitations accepted:**
+- Simulated payment; sample countries and research sources; no AI draft; no login rate limit.
+
+**Conditions (if "Release with conditions"):**
+
+## Approval
+
+| Version | Status | Approved by | Date |
+|---------|--------|-------------|------|
+| v0.1 | Superseded (removed 13 Dec) | n/a | 2026-12-13 |
+| v0.2 | Draft | (pending) | |
