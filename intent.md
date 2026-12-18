@@ -85,7 +85,8 @@ A customer can submit an application, pay (mock payment), and later receive an a
 
 1. How are Reviewers assigned to applications? **Answered:** there are no assignment rules; any authorized Reviewer takes paid applications from the queue, oldest first (SRS A-04, FR-010).
 2. How are Reviewer and Business Owner accounts created? **Answered:** seed data, no self-registration (SRS A-03).
-3. Which documents are mandatory per application? **Answered:** passport and degree are mandatory before submit (SRS Appendix B).4. How many countries are in the initial dataset, and what are their per-factor requirements? **Answered:** 6 countries; thresholds and sources are in SRS Appendix A.
+3. Which documents are mandatory per application? **Answered:** passport and degree are mandatory before submit (SRS Appendix B).
+4. How many countries are in the initial dataset, and what are their per-factor requirements? **Answered:** 6 countries; thresholds and sources are in SRS Appendix A.
 5. Should a customer be able to edit an application after payment, and what happens to the approval then? **Answered:** a new or replaced document after approval invalidates it and requires re-assessment (FR-017, BR-04).
 
 ## 12. Approval
