@@ -1,9 +1,9 @@
 ---
-Status: Draft
-Version: v0.2
+Status: Final
+Version: v0.3
 Owner: Rumaisa (coordinates; everyone contributes)
-Approver: (pending)
-Date: 2026-12-16
+Approver: Rumaisa (Client / Product Owner)
+Date: 2026-12-18
 ---
 
 # Release Checklist: Relocation Assessment App
@@ -12,11 +12,11 @@ Fill the **Evidence** column with a link (test result, PR, screenshot, file). An
 
 ## Final Decision
 
-**Decision:** Release / Release with conditions / Hold  *(choose one only after every section is filled)*
+**Decision:** Release with conditions
 **Decided by:** Rumaisa
 **Second-person review by:** Hamna (needed because Rumaisa also wrote tasks.md)
-**Date:**
-**Code version (commit hash):**
+**Date:** 2026-12-18
+**Code version (commit hash):** 452f16e
 **Environment:** Local (Windows, Node 22.13+), SQLite
 
 > **Hard gate:** if any test shows a customer can release a report, an outdated approval can be released, or a customer can view another customer's data (TC-022, TC-023, TC-038), the decision is **Hold**, even if every other test passes.
@@ -55,7 +55,7 @@ Not built, out of scope for this release (FR-016 is "Could"; SRS Q-02). EV-01..E
 
 | Check | Pass? | Evidence |
 |-------|-------|----------|
-| Who monitors the app after release is named | Yes | NAAM monitors the app after release |
+| Who monitors the app after release is named | Yes | Yumna monitors the app after release |
 | Rollback plan: revert to the previous commit/tag; copy of the database file `server/data/app.db` | Yes | Revert the merge commit on main (git revert) or redeploy the last good commit; keep a copy of server/data/app.db before each release |
 | Logs do not contain document contents or personal data | Yes | server/src/app.js line 31: logs only method, path and error name |
 
@@ -72,16 +72,19 @@ Not built, out of scope for this release (FR-016 is "Could"; SRS Q-02). EV-01..E
 
 ## 6. Acceptance Decision (owner: Rumaisa)
 
-**Decision rationale:**
+**Decision rationale:** All Must requirements pass (traceability v0.3). npm test 38/38 and manual UI-01..UI-12 pass. Hard gates TC-022, TC-023 and TC-038 pass. Remaining items are known limitations of a student demo, not defects.
+
+**Conditions (if "Release with conditions"):**
+Demo/local use only. Before any real use: real payment gateway, official research sources instead of placeholders, login rate limit. Early document PRs were not reviewed by QA; all code PRs were.
 
 **Remaining limitations accepted:**
 - Simulated payment; sample countries and research sources; no AI draft; no login rate limit.
 
-**Conditions (if "Release with conditions"):**
 
 ## Approval
 
 | Version | Status | Approved by | Date |
 |---------|--------|-------------|------|
 | v0.1 | Superseded (removed 13 Dec) | n/a | 2026-12-13 |
-| v0.2 | Draft | (pending) | |
+| v0.2 | Superseded | n/a | 2026-12-16 |
+| v0.3 | Release with conditions | Rumaisa | 2026-12-18 |
