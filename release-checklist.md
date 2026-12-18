@@ -56,20 +56,20 @@ Not built, out of scope for this release (FR-016 is "Could"; SRS Q-02). EV-01..E
 
 | Check | Pass? | Evidence |
 |-------|-------|----------|
-| Who monitors the app after release is named | | |
-| Rollback plan: revert to the previous commit/tag; copy of the database file `server/data/app.db` | | |
-| Logs do not contain document contents or personal data | | server/src/app.js error handler |
+| Who monitors the app after release is named | Yes | NAAM monitors the app after release |
+| Rollback plan: revert to the previous commit/tag; copy of the database file `server/data/app.db` | Yes | Revert the merge commit on main (git revert) or redeploy the last good commit; keep a copy of server/data/app.db before each release |
+| Logs do not contain document contents or personal data | Yes | server/src/app.js line 31: logs only method, path and error name |
 
 ## 5. Data and Configuration (owner: Yumna)
 
 | Check | Pass? | Evidence |
 |-------|-------|----------|
-| No secrets in code; keys only in .env | | |
-| .env.example lists key names only, no values | | server/.env.example |
-| .env, data/ and uploads/ are in .gitignore | | .gitignore |
-| Password hashing uses bcrypt | | server/src/routes/auth.js |
-| File upload limits: PDF/JPG/PNG, 5 MB | | TC-012, TC-013 |
-| Seed data for Business Owner and Reviewer accounts documented | | README.md |
+| No secrets in code; keys only in .env | Yes | JWT_SECRET and SEED_PASSWORD read from process.env; server stops if JWT_SECRET is missing (server/src/app.js line 7) |
+| .env.example lists key names only, no values | Yes | server/.env.example: JWT_SECRET= and SEED_PASSWORD= are empty |
+| .env, data/ and uploads/ are in .gitignore | Yes | .gitignore |
+| Password hashing uses bcrypt | Yes | server/src/routes/auth.js line 20 (bcrypt.hashSync, cost 10) |
+| File upload limits: PDF/JPG/PNG, 5 MB | Yes | server/src/routes/customer.js lines 19 and 26; TC-012, TC-013 Pass |
+| Seed data for Business Owner and Reviewer accounts documented | Yes | README.md (reviewer@demo.test, owner@demo.test) |
 
 ## 6. Acceptance Decision (owner: Rumaisa)
 
