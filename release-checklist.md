@@ -37,17 +37,16 @@ Fill the **Evidence** column with a link (test result, PR, screenshot, file). An
 
 | Check | Pass? | Evidence |
 |-------|-------|----------|
-| Login/signup tests pass (valid and invalid cases) | | TC-001..TC-006 |
-| Role checks enforced on the server (not only hidden buttons) | | TC-007, TC-027, TC-037 |
-| Customer cannot view another customer's data | | TC-038 |
-| Customer cannot release a report | | TC-023 |
-| Stale approval blocked after a new document | | TC-022, TC-031 |
-| Re-approval then release works | | TC-024 |
-| Payment confirmed before assessment starts (BR-01) | | TC-014, TC-015 |
-| CI green on main (tests + client build) | | GitHub Actions |
-| All PRs reviewed by Fatima before merge | | PR list |
-| Open bugs logged as GitHub Issues; known limitations listed | | Issues, test-results.md section 6 |
-
+| Login/signup tests pass (valid and invalid cases) | Yes | test-results.md: TC-001..TC-006 Pass |
+| Role checks enforced on the server (not only hidden buttons) | Yes | TC-007, TC-027, TC-037 Pass; UI-11 Pass (customer gets 403 from reviewer and owner APIs) |
+| Customer cannot view another customer's data | Yes | TC-038 Pass (hard gate) |
+| Customer cannot release a report | Yes | TC-023 Pass (hard gate): 403 and audited |
+| Stale approval blocked after a new document | Yes | TC-022 Pass (hard gate), TC-031 Pass; UI-07 Pass (release returned 409, audited as "release rejected") |
+| Re-approval then release works | Yes | TC-024 Pass; UI-08 Pass (customer sees report version 2) |
+| Payment confirmed before assessment starts (BR-01) | Yes | TC-014, TC-015 Pass |
+| CI green on main (tests + client build) | Yes | GitHub Actions: server (38 tests) and client build pass on main after PR #13 |
+| All PRs reviewed by Fatima before merge | Partly | Code, test and checklist PRs #6..#13: approved by Fatima before merge. Early document PRs: #1, #3 reviewed by Rumaisa and #4, #5 by Hamna (Fatima joined the repo on 17 Dec); #4 was merged 28 seconds before its approval |
+| Open bugs logged as GitHub Issues; known limitations listed | Yes | No defects found (test-results.md section 5), no open Issues; limitations in test-results.md section 6 |
 ## 3. AI Evaluation (owner: Fatima)
 
 Not built, out of scope for this release (FR-016 is "Could"; SRS Q-02). EV-01..EV-10 not run.
