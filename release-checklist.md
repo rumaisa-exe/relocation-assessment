@@ -1,6 +1,9 @@
 ---
-Status: Final, Version: v0.3, Approver: Rumaisa, Date: 2026-12-18Version: v0.2
+Status: Final
+Version: v0.3
 Owner: Rumaisa (coordinates; everyone contributes)
+Approver: Rumaisa (Client / Product Owner)
+Date: 2026-12-18
 ---
 
 # Release Checklist: Relocation Assessment App
@@ -72,7 +75,7 @@ Not built, out of scope for this release (FR-016 is "Could"; SRS Q-02). EV-01..E
 
 **Decision rationale:** All Must requirements pass (traceability v0.3). npm test 38/38 and manual UI-01..UI-12 pass. Hard gates TC-022, TC-023 and TC-038 pass. Remaining items are known limitations of a student demo, not defects.
 
-**Conditions (if "Release with conditions"):** ke neeche paste karo:
+**Conditions (if "Release with conditions"):**
 Demo/local use only. Before any real use: real payment gateway, official research sources instead of placeholders, login rate limit. Early document PRs were not reviewed by QA; all code PRs were.
 
 **Remaining limitations accepted:**
@@ -84,4 +87,5 @@ Demo/local use only. Before any real use: real payment gateway, official researc
 | Version | Status | Approved by | Date |
 |---------|--------|-------------|------|
 | v0.1 | Superseded (removed 13 Dec) | n/a | 2026-12-13 |
+| v0.2 | Superseded | n/a | 2026-12-16 |
 | v0.3 | Release with conditions | Rumaisa | 2026-12-18 |
